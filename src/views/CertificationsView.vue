@@ -59,8 +59,6 @@ const certifications = [
         <a
           class="certificate-link"
           :href="certification.file"
-          target="_blank"
-          rel="noopener noreferrer"
         >
           View certificate <span aria-hidden="true">&nearr;</span>
         </a>
