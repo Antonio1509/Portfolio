@@ -3,10 +3,18 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { gsap } from 'gsap'
 import monogram from '../assets/cg-monogram-transparent.png'
 import HeadingFlow from '../components/HeadingFlow.vue'
+import PdfPreview from '../components/PdfPreview.vue'
 import { isReducedMotion } from '../utils/animations'
 
 const home = ref(null)
+const cvDialog = ref(null)
+const cvPreviewOpen = ref(false)
 let animationContext
+
+function openCvPreview() {
+  cvDialog.value?.showModal()
+  cvPreviewOpen.value = true
+}
 
 onMounted(() => {
   if (isReducedMotion()) return
@@ -77,9 +85,9 @@ onBeforeUnmount(() => animationContext?.revert())
       <div class="hero-actions">
         <a v-magnetic class="button button-gold" href="#projects"><span class="button-label">Explore My Work</span><span>→</span></a>
         <a v-magnetic class="text-link" href="#about">About <span>→</span></a>
-        <a v-magnetic class="button button-outline" href="/chad-gys-cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Chad Gys's CV (opens in a new tab)">
+        <button v-magnetic class="button button-outline" type="button" aria-haspopup="dialog" @click="openCvPreview">
           <span class="button-label">View My CV</span><span aria-hidden="true">↗</span>
-        </a>
+        </button>
       </div>
     </div>
 
@@ -95,6 +103,25 @@ onBeforeUnmount(() => animationContext?.revert())
         <a class="text-link" href="#projects">Explore My Work <span>→</span></a>
       </div>
     </article>
+
+    <dialog ref="cvDialog" class="cv-dialog" aria-labelledby="cv-dialog-title" @close="cvPreviewOpen = false">
+      <div class="cv-dialog-content">
+        <div class="cv-dialog-header">
+          <h2 id="cv-dialog-title">Chad Gys — CV</h2>
+          <button class="cv-close" type="button" aria-label="Close CV preview" @click="cvDialog.close()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="cv-preview-scroll">
+          <PdfPreview v-if="cvPreviewOpen" src="/chad-gys-cv.pdf" />
+        </div>
+        <div class="cv-dialog-footer">
+          <a class="button button-gold cv-download" href="/chad-gys-cv.pdf" download="Chad_Gys_CV.pdf">
+            Download CV (PDF)
+          </a>
+        </div>
+      </div>
+    </dialog>
   </section>
 </template>
 
@@ -247,6 +274,83 @@ onBeforeUnmount(() => animationContext?.revert())
   color: var(--gold-bright);
 }
 
+.cv-dialog {
+  width: min(940px, calc(100vw - 24px));
+  max-width: none;
+  max-height: 92vh;
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.cv-dialog::backdrop {
+  background: rgba(0,0,0,.8);
+  backdrop-filter: blur(4px);
+}
+
+.cv-dialog-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-dialog-header,
+.cv-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 20px;
+}
+
+.cv-dialog-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.cv-dialog-header h2 {
+  margin: 0;
+  font: 500 18px/1.35 var(--display);
+}
+
+.cv-close {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cv-close:focus-visible,
+.cv-download:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.cv-preview-scroll {
+  max-height: calc(92vh - 142px);
+  max-height: calc(92dvh - 142px);
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+  background: var(--bg);
+}
+
+.cv-dialog-footer {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+}
+
+.cv-download {
+  font-size: 12px;
+}
+
 .button-gold::after {
   content: "";
   position: absolute;
@@ -272,6 +376,7 @@ onBeforeUnmount(() => animationContext?.revert())
   .featured-image:hover img { transform: scale(1.02); }
   .hero-actions .button-gold:hover::after { transform: translateX(120%); }
   .hero-actions a:hover span:not(.button-label) { transform: translateX(4px); }
+  .cv-close:hover { border-color: var(--gold); color: var(--gold-bright); }
 }
 
 .featured-caption {
