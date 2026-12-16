@@ -6,6 +6,7 @@ import SiteFooter from './components/SiteFooter.vue'
 import HomeView from './views/HomeView.vue'
 import AboutView from './views/AboutView.vue'
 import SkillsView from './views/SkillsView.vue'
+import CertificationsView from './views/CertificationsView.vue'
 import ProjectsView from './views/ProjectsView.vue'
 import ContactView from './views/ContactView.vue'
 import { createScrollProgress, isReducedMotion } from './utils/animations'
@@ -98,6 +99,7 @@ onBeforeUnmount(() => {
     <HomeView />
     <AboutView />
     <SkillsView />
+    <CertificationsView />
     <ProjectsView />
     <ContactView />
   </main>

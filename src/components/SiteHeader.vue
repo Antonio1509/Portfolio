@@ -10,7 +10,7 @@ const props = defineProps({
   theme: { type: String, default: 'dark' },
 })
 const emit = defineEmits(['toggle-menu', 'toggle-theme', 'navigate', 'section-change'])
-const links = [{ to: '#home', label: 'Home' }, { to: '#about', label: 'About' }, { to: '#skills', label: 'Skills' }, { to: '#projects', label: 'Projects' }, { to: '#contact', label: 'Contact' }]
+const links = [{ to: '#home', label: 'Home' }, { to: '#about', label: 'About' }, { to: '#skills', label: 'Skills' }, { to: '#certifications', label: 'Certifications' }, { to: '#projects', label: 'Projects' }, { to: '#contact', label: 'Contact' }]
 const nav = ref(null)
 const indicator = ref(null)
 let resizeHandler
@@ -140,7 +140,7 @@ onBeforeUnmount(() => {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: clamp(16px, 2.4vw, 36px);
 }
 
 .nav-links>a {
